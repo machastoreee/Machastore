@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macha Store | Digital Store</title>
+  <meta name="description" content="Macha Store menyediakan Top Up Game, Suntik Sosial Media, Premium Aplikasi, Pembuatan Website, Bot WhatsApp, Panel Pterodactyl, Desain Logo, HD Foto, Penjernih Foto dan berbagai jasa digital lainnya.">
+
+  <style>
+    :root{
+      --pink1:#fff0f7;
+      --pink2:#ffd9ea;
+      --pink3:#ffb7d3;
+      --pink4:#ff8fc0;
+      --pink5:#ff5ea8;
+      --pink6:#e53487;
+      --pink7:#b81f66;
+      --text:#5d3450;
+      --white:#ffffff;
+      --shadow:0 12px 35px rgba(255, 105, 170, .18);
+      --radius:24px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(180deg, #fff8fc 0%, #fff2f8 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:min(1100px, 92%);
+      margin:auto;
+    }
+
+    /* ===== TOPBAR ===== */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background: rgba(255, 245, 250, .88);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid #ffd3e5;
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      color:var(--pink7);
+      font-size:1.1rem;
+    }
+
+    .brand-logo{
+      width:46px;
+      height:46px;
+      border-radius:50%;
+      background:linear-gradient(135deg, #ff9cc9, #ff5ea8);
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-size:1.35rem;
+      box-shadow: var(--shadow);
+      flex-shrink:0;
+    }
+
+    .menu{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      font-weight:700;
+      color:var(--pink7);
+      font-size:.96rem;
+    }
+
+    .menu a{
+      padding:8px 10px;
+      border-radius:999px;
+      transition:.25s ease;
+    }
+
+    .menu a:hover{
+      background:#ffe2ee;
+    }
+
+    /* ===== HERO ===== */
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:72px 0 56px;
+      background:
+        radial-gradient(circle at top left, #ffd4e8 0, transparent 35%),
+        radial-gradient(circle at top right, #ffe4f0 0, transparent 30%),
+        linear-gradient(135deg, #ffd4e7 0%, #ffe9f3 55%, #fff7fb 100%);
+      border-bottom:1px solid #ffd7e8;
+    }
+
+    .hero-wrap{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#fff;
+      color:var(--pink7);
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:700;
+      box-shadow: var(--shadow);
+      margin-bottom:18px;
+      border:1px solid #ffd7e7;
+    }
+
+    .hero h1{
+      font-size:clamp(2rem, 5vw, 3.5rem);
+      line-height:1.08;
+      color:var(--pink7);
+      margin-bottom:14px;
+    }
+
+    .hero p{
+      font-size:1.08rem;
+      max-width:680px;
+      color:#6a4960;
+      margin-bottom:24px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:14px 22px;
+      border-radius:999px;
+      font-weight:800;
+      transition:.25s ease;
+      border:none;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg, var(--pink5), var(--pink6));
+      color:#fff;
+      box-shadow:0 10px 25px rgba(229, 52, 135, .25);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 16px 30px rgba(229, 52, 135, .3);
+    }
+
+    .btn-soft{
+      background:#fff;
+      color:var(--pink7);
+      border:1px solid #ffd3e4;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,.7);
+      border:1px solid #ffd6e7;
+      border-radius:30px;
+      padding:24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card h3{
+      color:var(--pink7);
+      margin-bottom:12px;
+      font-size:1.25rem;
+    }
+
+    .mini-list{
+      display:grid;
+      gap:12px;
+    }
+
+    .mini-item{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      background:#fff8fc;
+      border:1px solid #ffe1ee;
+      padding:14px;
+      border-radius:18px;
+    }
+
+    .mini-icon{
+      width:40px;
+      height:40px;
+      flex-shrink:0;
+      display:grid;
+      place-items:center;
+      border-radius:14px;
+      background:linear-gradient(135deg, #ffc4dd, #ff8ebf);
+      color:#fff;
+      font-size:1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== GENERAL SECTION ===== */
+    section{
+      padding:64px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      color:var(--pink7);
+      font-size:clamp(1.7rem, 3.5vw, 2.5rem);
+      margin-bottom:14px;
+      font-weight:900;
+    }
+
+    .section-sub{
+      text-align:center;
+      max-width:760px;
+      margin:0 auto 34px;
+      color:#7a5a6c;
+    }
+
+    .card{
+      background:#fff;
+      border:1px solid #ffe0ec;
+      border-radius:28px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== ABOUT ===== */
+    .about-card{
+      padding:30px;
+      text-align:center;
+    }
+
+    .about-card p{
+      font-size:1.05rem;
+    }
+
+    .highlight{
+      color:var(--pink6);
+      font-weight:800;
+    }
+
+    /* ===== SERVICES ===== */
+    .service-grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:18px;
+      margin-top:22px;
+    }
+
+    .service-card{
+      padding:22px 18px;
+      text-align:center;
+      transition:.25s ease;
+    }
+
+    .service-card:hover{
+      transform:translateY(-4px);
+    }
+
+    .service-emoji{
+      width:62px;
+      height:62px;
+      margin:0 auto 14px;
+      display:grid;
+      place-items:center;
+      border-radius:18px;
+      background:linear-gradient(135deg, #ffd0e5, #ff9fc9);
+      color:#fff;
+      font-size:1.6rem;
+      box-shadow: var(--shadow);
+    }
+
+    .service-card h3{
+      color:var(--pink7);
+      margin-bottom:8px;
+      font-size:1.08rem;
+    }
+
+    .service-card p{
+      font-size:.95rem;
+      color:#735768;
+    }
+
+    /* ===== PROMO ===== */
+    .promo-wrap{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:20px;
+    }
+
+    .promo-card{
+      padding:26px;
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(135deg, #fff 0%, #fff6fb 100%);
+    }
+
+    .promo-tag{
+      display:inline-block;
+      padding:7px 12px;
+      border-radius:999px;
+      background:#ffe3ef;
+      color:var(--pink7);
+      font-weight:800;
+      font-size:.85rem;
+      margin-bottom:14px;
+    }
+
+    .promo-card h3{
+      color:var(--pink7);
+      margin-bottom:10px;
+      font-size:1.35rem;
+    }
+
+    .promo-price{
+      font-size:1.6rem;
+      font-weight:900;
+      color:var(--pink6);
+      margin:10px 0 12px;
+    }
+
+    .promo-card ul{
+      padding-left:18px;
+      color:#6c5160;
+    }
+
+    .promo-card li{
+      margin:6px 0;
+    }
+
+    /* ===== PRICELIST ===== */
+    .pricing-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:18px;
+      margin-top:24px;
+    }
+
+    .price-card{
+      padding:24px;
+      position:relative;
+    }
+
+    .price-card h3{
+      color:var(--pink7);
+      margin-bottom:10px;
+      font-size:1.15rem;
+    }
+
+    .price-chip{
+      display:inline-block;
+      background:#ffe4ef;
+      color:var(--pink7);
+      padding:6px 12px;
+      border-radius:999px;
+      font-weight:800;
+      margin-bottom:16px;
+      font-size:.88rem;
+    }
+
+    .price-list{
+      display:grid;
+      gap:10px;
+      font-size:.98rem;
+    }
+
+    .price-row{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 12px;
+      background:#fff7fb;
+      border:1px solid #ffe4ef;
+      border-radius:14px;
+    }
+
+    .price-row span:last-child{
+      font-weight:800;
+      color:var(--pink6);
+    }
+
+    /* ===== PAYMENT ===== */
+    .payment-wrap{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:22px;
+      align-items:start;
+    }
+
+    .payment-card{
+      padding:24px;
+    }
+
+    .payment-card h3{
+      color:var(--pink7);
+      margin-bottom:14px;
+      font-size:1.25rem;
+    }
+
+    .payment-grid{
+      display:grid;
+      gap:12px;
+    }
+
+    .pay-item{
+      background:#fff8fc;
+      border:1px solid #ffe0ec;
+      border-radius:18px;
+      padding:14px;
+    }
+
+    .pay-item strong{
+      color:var(--pink7);
+      display:block;
+      margin-bottom:4px;
+      font-size:1rem;
+    }
+
+    .pay-number{
+      font-weight:800;
+      color:#5e4153;
+      margin:2px 0;
+    }
+
+    .pay-fee{
+      display:inline-block;
+      margin-top:8px;
+      font-size:.85rem;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#ffe2ee;
+      color:var(--pink7);
+      font-weight:800;
+    }
+
+    .qris-box{
+      padding:20px;
+      text-align:center;
+    }
+
+    .qris-frame{
+      background:#fff;
+      border:2px dashed #ffc4dc;
+      border-radius:24px;
+      padding:14px;
+      margin-bottom:16px;
+      box-shadow: var(--shadow);
+    }
+
+    .qris-frame img{
+    width:280px;
+    max-width:100%;
+    margin:auto;
+    display:block;
+    }
+
+    .note-box{
+      margin-top:18px;
+      background:#fff8fc;
+      border:1px solid #ffe0ec;
+      border-radius:20px;
+      padding:18px;
+    }
+
+    .note-box h4{
+      color:var(--pink7);
+      margin-bottom:10px;
+    }
+
+    .note-box ul{
+      padding-left:18px;
+    }
+
+    .note-box li{
+      margin:7px 0;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 980px){
+      .hero-wrap,
+      .promo-wrap,
+      .payment-wrap{
+        grid-template-columns:1fr;
+      }
+
+      .service-grid{
+        grid-template-columns:repeat(2, 1fr);
+      }
+
+      .pricing-grid{
+        grid-template-columns:1fr;
+      }
+
+      .menu{
+        gap:10px;
+        font-size:.9rem;
+      }
+    }
+
+    @media (max-width: 640px){
+      .hero{
+        padding-top:48px;
+      }
+
+      .nav{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .menu{
+        justify-content:flex-start;
+      }
+
+      .service-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero-buttons{
+        flex-direction:column;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .section-title{
+        margin-bottom:10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <div class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo">
+    <img src="LOGO.PNG" alt="Macha Store">
+</div>
+        <div>
+          <div style="font-size:1.15rem;">Macha Store</div>
+          <div style="font-size:.78rem; font-weight:700; opacity:.8;">Top Up • Followers • Premium APK</div>
+        </div>
+      </div>
+
+      <div class="menu">
+  <a href="#tentang">Tentang</a>
+  <a href="#layanan">Layanan</a>
+  <a href="#payment">Payment</a>
+  <a href="https://wa.me/6285135413860" target="_blank">WhatsApp</a>
+</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div>
+        <div class="badge">🌸 Welcome to Macha Store ✨</div>
+        <h1>
+Macha Store 💗<br>
+Semua Kebutuhan Digital Dalam Satu Tempat
+</h1>
+        <p>
+Macha Store menyediakan berbagai layanan digital seperti Top Up Game, Suntik Sosial Media, Premium Aplikasi, Pembuatan Website, Bot WhatsApp, Panel Pterodactyl, Desain Logo, Pembuatan Pricelist, HD Foto, Penjernih Foto, dan berbagai jasa digital lainnya dengan proses cepat, aman, dan terpercaya.
+</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="https://wa.me/6285135413860?text=Halo%20Macha%20Store%20%F0%9F%92%97%20Saya%20mau%20order%20ya" target="_blank">
+            💬 Order via WhatsApp
+          </a>
+          <a class="btn btn-soft" href="#payment">💳 Lihat Payment</a>
+        </div>
+      </div>
+
+      <div class="hero-card card">
+        <h3>Kenapa pilih Macha Store?</h3>
+        <div class="mini-list">
+          <div class="mini-item">
+            <div class="mini-icon">⚡</div>
+            <div>
+              <strong>Proses cepat</strong>
+              <div>Order diproses secepat mungkin sesuai antrian admin.</div>
+            </div>
+          </div>
+          <div class="mini-item">
+            <div class="mini-icon">💸</div>
+              <div>
+              <div>Harga dibuat murah tapi tetap worth it buat customer.</div>
+            </div>
+          </div>
+          <div class="mini-item">
+            <div class="mini-icon">🛡️</div>
+            <div>
+              <strong>Aman & ramah</strong>
+              <div>Transaksi jelas, admin fast respon, dan dibantu sampai selesai.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TENTANG ===== -->
+  <section id="tentang">
+    <div class="container">
+      <h2 class="section-title">Tentang Macha Store</h2>
+      <p class="section-sub">
+        Macha Store menyediakan berbagai kebutuhan digital dengan tampilan manis, proses simpel, dan harga bersahabat.
+      </p>
+
+      <div class="card about-card">
+        <p>
+          <strong>Macha Store</strong> menyediakan berbagai kebutuhan digital seperti
+<span class="highlight">Top Up Game</span>,
+<span class="highlight">Suntik Sosial Media</span>,
+<span class="highlight">Premium Aplikasi</span>,
+<span class="highlight">Pembuatan Website</span>,
+<span class="highlight">Bot WhatsApp</span>,
+<span class="highlight">Panel Pterodactyl</span>,
+<span class="highlight">Desain Logo</span>,
+<span class="highlight">HD & Penjernih Foto</span>,
+serta berbagai <span class="highlight">Jasa Digital</span>.
+        </p>
+        <br>
+        <p>
+          Cocok untuk pelajar, mahasiswa, content creator, atau kamu yang ingin kebutuhan digital praktis tanpa ribet 💗
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LAYANAN ===== -->
+  <section id="layanan">
+    <div class="container">
+      <h2 class="section-title">Layanan Kami</h2>
+      <p class="section-sub">
+        Kategori layanan Macha Store dibuat lebih rapi biar gampang dipilih ✨
+      </p>
+
+      <div class="service-grid">
+        <div class="card service-card">
+          <div class="service-emoji">🎮</div>
+          <h3>Top Up Game</h3>
+          <p>Diamond Free Fire, Mobile Legends, Robux, dan kebutuhan game lainnya.</p>
+        </div>
+
+        <div class="card service-card">
+          <div class="service-emoji">📈</div>
+          <h3>Followers & Likes</h3>
+          <p>Suntik followers, likes, views, dan engagement untuk IG / TikTok.</p>
+        </div>
+
+        <div class="card service-card">
+          <div class="service-emoji">💎</div>
+          <h3>Premium APK</h3>
+          <p>Canva, CapCut, Spotify, Netflix, dan aplikasi premium lainnya.</p>
+        </div>
+<div class="card service-card">
+  <div class="service-emoji">🌐</div>
+  <h3>Pembuatan Website</h3>
+  <p>Landing page, website toko, portofolio, company profile dan custom.</p>
+</div>
+
+<div class="card service-card">
+  <div class="service-emoji">🤖</div>
+  <h3>Pembuatan Bot WhatsApp</h3>
+  <p>Bot WhatsApp MD, store, payment, push kontak dan fitur custom.</p>
+</div>
+
+<div class="card service-card">
+  <div class="service-emoji">📱</div>
+  <h3>Suntik Sosmed</h3>
+  <p>Followers, Likes, Views, Share, Subscriber, Komentar dan lainnya.</p>
+</div>
+
+<div class="card service-card">
+  <div class="service-emoji">🖥️</div>
+  <h3>Panel Pterodactyl</h3>
+  <p>Panel private/public untuk kebutuhan bot dan hosting.</p>
+</div>
+
+<div class="card service-card">
+  <div class="service-emoji">📄</div>
+  <h3>Pembuatan Pricelist</h3>
+  <p>Desain pricelist jualan yang menarik dan profesional.</p>
+</div>
+
+<div class="card service-card">
+  <div class="service-emoji">🎨</div>
+  <h3>Desain Logo & Profil</h3>
+  <p>Logo usaha, foto profil, banner, poster dan desain lainnya.</p>
+</div>
+
+<div class="card service-card">
+  <div class="service-emoji">📸</div>
+  <h3>HD & Penjernih Foto</h3>
+  <p>Memperjelas foto buram, meningkatkan kualitas dan memperbaiki gambar.</p>
+</div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== PAYMENT ===== -->
+  <section id="payment">
+    <div class="container">
+      <h2 class="section-title">Pembayaran Macha Store</h2>
+      <p class="section-sub">
+        Pilih metode pembayaran yang paling nyaman yaa 💗
+      </p>
+
+      <div class="payment-wrap">
+        <!-- KOLOM KIRI: QRIS -->
+        <div class="card payment-card qris-box">
+          <h3>Scan QRIS</h3>
+         <div class="qris-frame">
+    <img src="QRIS.PNG" alt="QRIS Macha Store" />
+</div>
+
+<p style="margin-bottom:14px;">
+    Scan QRIS untuk pembayaran cepat. Setelah transfer, kirim bukti ke admin WhatsApp ya 💕
+</p>
+
+<a
+    class="btn btn-primary"
+    href="https://wa.me/6285135413860?text=Halo%20Macha%20Store%20%F0%9F%92%97%20Saya%20sudah%20transfer%20dan%20mau%20kirim%20bukti%20pembayaran"
+    target="_blank">
+    📩 Kirim Bukti Transfer
+</a>
+        </div>
+
+        <!-- KOLOM KANAN: PAYMENT -->
+        <div class="card payment-card">
+          <h3>Metode Pembayaran</h3>
+
+          <div class="payment-grid">
+            <div class="pay-item">
+              <strong>DANA</strong>
+              <div class="pay-number">087819570915</div>
+              <div>A/N RIANDRA AZKHA PRATAMA</div>
+              <div class="pay-fee">Fee admin 500</div>
+            </div>
+
+            <div class="pay-item">
+              <strong>GOPAY</strong>
+              <div class="pay-number">085135413860</div>
+              <div>A/N RIANDRA AZKHA PRATAMA</div>
+              <div class="pay-fee">Fee admin 500</div>
+            </div>
+
+            <div class="pay-item">
+              <strong>BCA</strong>
+              <div class="pay-number">8881505151</div>
+              <div>A/N RIANDRA AZKHA PRATAMA</div>
+              <div class="pay-fee">Fee admin 1.000</div>
+            </div>
+
+            <div class="pay-item">
+              <strong>SHOPEEPAY</strong>
+              <div class="pay-number">085135413860</div>
+              <div>A/N RIANDRA AZKHA PRATAMA</div>
+              <div class="pay-fee">Fee admin 1.000</div>
+            </div>
+
+            <div class="pay-item">
+              <strong>SEABANK</strong>
+              <div class="pay-number">901855869749</div>
+              <div>A/N RIANDRA AZKHA PRATAMA</div>
+              <div class="pay-fee">Fee admin 1.000</div>
+            </div>
+
+            <div class="pay-item">
+              <strong>QRIS</strong>
+              <div class="pay-number">Scan gambar QRIS di samping / atas</div>
+              <div>A/N RIANDRA AZKHA PRATAMA</div>
+              <div class="pay-fee">Fee admin 200</div>
+            </div>
+          </div>
+
+          <div class="note-box">
+            <h4>NOTE 📝</h4>
+            <ul>
+              <li>Wajib perhatikan fee sebelum transaksi / transfer.</li>
+              <li>Wajib kirim bukti transfer yang jelas, tidak blur, tidak diedit, dan tidak dipotong.</li>
+              <li>Jika nominal kurang / fee kurang, pesanan tidak diproses.</li>
+            </ul>
+            <p style="margin-top:12px; font-weight:800; color:var(--pink7);">Happy shopping 🛍️💗</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
